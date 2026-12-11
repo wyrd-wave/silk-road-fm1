@@ -1,0 +1,3 @@
+*.rgb
+__pycache__/
+build/
