@@ -335,6 +335,22 @@ int groove_factory_build(unsigned index, struct groove_project *p)
         vary_state = 0x9e3779b9U ^ (index + 1U) * 2654435761U ^ (t + 1U) * 40503U;
         for (unsigned k = 0; k < 4; ++k) (void)roll(2);
         write_part(p->step[t], s, v, rank[t], count[v->role]);
+        if (v->source == GROOVE_DX7 && v->role != BEAT && v->role != PERC) {
+            /* Play each instrument in its own octave: the voice's transpose says where it
+             * lives (a bass two octaves down, a celesta one up); move the part so it sounds
+             * the octave nearest that home, whatever the part's role register is. */
+            int tr = (int)p->preset[t].data[144] - 24;
+            int centre = (int)s->root + (v->role == BASS ? 0 : v->role == ARP || v->role == LEAD ? 24 : 12);
+            int d = 69 + tr - centre, k = d >= 0 ? (d + 6) / 12 : -((-d + 5) / 12), shift = 12 * k - tr;
+            for (unsigned i = 0; i < GROOVE_STEPS; ++i) {
+                struct groove_step *n = &p->step[t][i];
+                if (!n->velocity) continue;
+                int note = n->note + shift;
+                while (note > 108) note -= 12;
+                while (note < 12) note += 12;
+                n->note = (uint8_t)note;
+            }
+        }
     }
     return groove_project_valid(p) ? 0 : GROOVE_PROJECT_INVALID;
 }
