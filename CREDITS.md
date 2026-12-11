@@ -1,7 +1,7 @@
 # Credits
 
 All 128 factory FM voices are Silk Road's own:
-- Programs 1-42: hand-built recipes; the 24 named after a real instrument (oud, qanun, santur, ney, duduk, zurna, kemenche, morin, sitar, kalimba, handpan, tubular, celesta, marimba, nylon, bansuri, rabab, vibes, guembri, tanbur, cello, reed low, harmonium, choir) were refitted from our own voices with `tools/voice_fit/fit_real.py` to sound like the instrument (harmonics early and late in the note, loudness curve, breath noise).
+- Programs 1-42: hand-built recipes; the 24 named after a real instrument (oud, qanun, santur, ney, duduk, zurna, kemenche, morin, sitar, kalimba, handpan, tubular, celesta, marimba, nylon, bansuri, rabab, vibes, guembri, tanbur, cello, reed low, harmonium, choir) were refitted from our own voices with `tools/voice_fit/fit_real.py` to sound like the instrument (harmonics early and late in the note, loudness curve, breath noise). A second pass refitted 33 voices at each instrument's natural octave (the voice transpose says where it lives; parts move to that octave). Stone, tile bell, glass, chime, jaw harp, didgeridoo and khoomei were fitted to our own modelled references (`tools/voice_fit/model_refs.py`: e.g. stone = lithophone partials with a metal-mallet click), not recordings.
 - Programs 43 SHAKUHACHI and 44 GUZHENG: fitted the same way; the duduk and bansuri fits moved to programs 5 and 18.
 - Programs 43-128: made by `tools/voice_fit` only from our own material: the hand-built recipes and voices fitted by measurement to single-note recordings. The fit measures harmonic balance and envelope; no audio is copied into the firmware.
 - No patches from DX7 collections, Yamaha ROMs or commercial cartridges are included.
